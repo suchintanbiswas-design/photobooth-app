@@ -205,3 +205,6 @@ app.listen(PORT, () => {
     console.log('    Images will be sent directly to Face API as binary.\n');
   }
 });
+
+// Export the Express API for Vercel
+module.exports = app;
