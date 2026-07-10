@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsible AI — Photo Booth App</title>
+  <meta name="description" content="Responsible AI statement for the Photo Booth Attribute and Emotion Analysis App. Covers privacy, security, bias, and transparency.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    .rai-page { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 4rem; position: relative; z-index: 1; }
+    .rai-page h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .rai-page .subtitle { color: var(--clr-text-muted); font-size: 1rem; margin-bottom: 2.5rem; }
+    .rai-section { margin-bottom: 2.5rem; }
+    .rai-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .rai-section p, .rai-section li { color: var(--clr-text-muted); font-size: 0.92rem; line-height: 1.75; }
+    .rai-section p { margin-bottom: 0.8rem; }
+    .rai-section ul { list-style: none; margin: 0.5rem 0 1rem; }
+    .rai-section li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; }
+    .rai-section li::before { content: '•'; position: absolute; left: 0.3rem; color: var(--clr-primary); font-weight: 700; }
+    .rai-card { background: var(--bg-glass); border: 1px solid var(--clr-border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1rem 0; }
+    .rai-highlight { border-left: 3px solid var(--clr-primary); padding-left: 1rem; margin: 1rem 0; }
+    .rai-highlight.warning { border-left-color: var(--clr-warning); }
+    .rai-highlight.success { border-left-color: var(--clr-success); }
+    .rai-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .rai-principle { background: var(--bg-glass); border: 1px solid var(--clr-border); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; transition: all var(--transition-base); }
+    .rai-principle:hover { border-color: rgba(139,92,246,.3); transform: translateY(-2px); }
+    .rai-principle .icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    .rai-principle .name { font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--clr-text); margin-bottom: 0.3rem; }
+    .rai-principle .desc { font-size: 0.78rem; color: var(--clr-text-muted); }
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--clr-primary); text-decoration: none; font-size: 0.9rem; margin-bottom: 1.5rem; transition: color var(--transition-fast); }
+    .back-link:hover { color: var(--clr-secondary); }
+    .data-flow-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .data-flow-table th, .data-flow-table td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--clr-border); font-size: 0.85rem; }
+    .data-flow-table th { color: var(--clr-text); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .data-flow-table td { color: var(--clr-text-muted); }
+  </style>
+</head>
+<body>
+<div class="bg-gradient" aria-hidden="true"></div>
+
+<div class="rai-page">
+  <a href="index.html" class="back-link">← Back to Photo Booth</a>
+
+  <h1><span class="gradient-text">Responsible AI Statement</span></h1>
+  <p class="subtitle">How this Photo Booth app approaches privacy, fairness, and transparency</p>
+
+  <!-- Microsoft Responsible AI Principles -->
+  <section class="rai-section">
+    <h2>🏛️ Microsoft's Six Responsible AI Principles</h2>
+    <p>This project is built in alignment with <strong>Microsoft's Responsible AI framework</strong>, focusing especially on <strong>Privacy &amp; Security</strong> and <strong>Transparency</strong>.</p>
+
+    <div class="rai-principles">
+      <div class="rai-principle">
+        <span class="icon">⚖️</span>
+        <div class="name">Fairness</div>
+        <div class="desc">AI should treat all people fairly</div>
+      </div>
+      <div class="rai-principle">
+        <span class="icon">🛡️</span>
+        <div class="name">Reliability &amp; Safety</div>
+        <div class="desc">AI should perform reliably and safely</div>
+      </div>
+      <div class="rai-principle" style="border-color: rgba(139,92,246,.4);">
+        <span class="icon">🔒</span>
+        <div class="name">Privacy &amp; Security</div>
+        <div class="desc">AI should be secure and respect privacy</div>
+      </div>
+      <div class="rai-principle">
+        <span class="icon">🌍</span>
+        <div class="name">Inclusiveness</div>
+        <div class="desc">AI should empower and engage everyone</div>
+      </div>
+      <div class="rai-principle" style="border-color: rgba(6,182,212,.4);">
+        <span class="icon">🔍</span>
+        <div class="name">Transparency</div>
+        <div class="desc">AI should be understandable</div>
+      </div>
+      <div class="rai-principle">
+        <span class="icon">📋</span>
+        <div class="name">Accountability</div>
+        <div class="desc">People should be accountable for AI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Security -->
+  <section class="rai-section">
+    <h2>🔒 Privacy &amp; Security (Primary Focus)</h2>
+
+    <div class="rai-highlight success">
+      <p><strong>No persistent storage.</strong> Your photo is processed in-memory and deleted immediately. Nothing is saved to any database or file system.</p>
+    </div>
+
+    <p>This app implements the following privacy safeguards:</p>
+    <ul>
+      <li><strong>No identification:</strong> The app uses face <em>detection</em> only — it finds faces and estimates attributes. It never identifies who you are or matches your face against any database or watchlist.</li>
+      <li><strong>Immediate deletion:</strong> When Azure Blob Storage is used, the uploaded image is deleted within seconds of processing. The blob exists only long enough for the Face API to analyze it.</li>
+      <li><strong>Client-side processing:</strong> Expression detection and age estimation via face-api.js happen entirely in your browser. Your image never leaves your device for these attributes.</li>
+      <li><strong>No data collection:</strong> No personal data, images, or analysis results are collected, logged, or transmitted to third parties.</li>
+      <li><strong>Explicit consent:</strong> Users must acknowledge the privacy notice before any processing begins.</li>
+      <li><strong>API key security:</strong> Azure credentials are stored in server-side environment variables, never exposed to the browser.</li>
+    </ul>
+
+    <h3 style="font-size: 1rem; margin: 1.2rem 0 0.8rem;">Data Flow</h3>
+    <div class="rai-card">
+      <table class="data-flow-table">
+        <thead>
+          <tr><th>Step</th><th>What Happens</th><th>Data Location</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Upload</td><td>User selects a photo</td><td>Browser memory only</td></tr>
+          <tr><td>2. Client Analysis</td><td>face-api.js detects faces, expressions, age</td><td>Browser memory only</td></tr>
+          <tr><td>3. Server Upload</td><td>Image sent to Express backend</td><td>Server memory (no disk)</td></tr>
+          <tr><td>4. Blob Storage</td><td>Temporarily uploaded to Azure Blob</td><td>Azure (seconds only)</td></tr>
+          <tr><td>5. Face API</td><td>Azure analyzes the blob URL</td><td>Azure (transient)</td></tr>
+          <tr><td>6. Cleanup</td><td>Blob deleted immediately</td><td>Nowhere — deleted</td></tr>
+          <tr><td>7. Results</td><td>Results displayed to user</td><td>Browser memory only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Bias & Fairness -->
+  <section class="rai-section">
+    <h2>⚖️ Bias, Fairness &amp; Limitations</h2>
+
+    <div class="rai-highlight warning">
+      <p><strong>Expression ≠ Emotion.</strong> What the AI calls "happy" or "sad" is based on detected facial muscle patterns (Action Units), not actual emotional state. A person may smile without being happy, or feel joy without smiling.</p>
+    </div>
+
+    <p><strong>Why attribute-based predictions can be inaccurate or culturally biased:</strong></p>
+    <ul>
+      <li><strong>Cultural differences:</strong> Facial expressions are not universal. What one culture interprets as "anger" may be a neutral resting expression in another. The AI models were primarily trained on Western datasets, which can bias predictions.</li>
+      <li><strong>Context blindness:</strong> The AI has no context — it can't know if someone is squinting because of the sun, smiling politely, or genuinely happy. We frame all results as "detected expression" rather than claiming to know someone's emotion.</li>
+      <li><strong>Age estimation variance:</strong> Age predictions can vary significantly based on lighting conditions, camera angle, makeup, and skin characteristics. The AI may systematically over- or under-estimate ages for certain demographics. We display age as a ±5 year range to acknowledge this uncertainty.</li>
+      <li><strong>Lighting and skin tone:</strong> AI face detection models may perform differently across different skin tones, particularly in poor lighting. Photos with strong backlighting, heavy shadows, or extreme contrast may produce less accurate results.</li>
+      <li><strong>Accessories and occlusion:</strong> Hats, masks, sunglasses, and heavy makeup can affect detection accuracy. Partially occluded faces may produce unreliable attribute estimates.</li>
+      <li><strong>Microsoft's decision to retire emotion detection:</strong> In June 2023, Microsoft retired emotion detection from Azure Face API, citing concerns about the reliability and potential misuse of emotion inference from facial images. This app uses the open-source face-api.js library for expression detection with the same caveats clearly communicated.</li>
+    </ul>
+
+    <div class="rai-card">
+      <p style="color: var(--clr-text); font-weight: 600; margin-bottom: 0.5rem;">Our approach to responsible framing:</p>
+      <ul>
+        <li>We say <strong>"detected expression"</strong> not "your emotion"</li>
+        <li>We show <strong>confidence percentages</strong> so users see how uncertain predictions are</li>
+        <li>We display age as a <strong>range</strong>, never a single number</li>
+        <li>We include <strong>bias disclaimers</strong> directly in the results</li>
+        <li>We use <strong>playful, light-hearted language</strong> to avoid clinical or authoritative framing</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Transparency -->
+  <section class="rai-section">
+    <h2>🔍 Transparency</h2>
+    <p>This app uses the following AI models and services:</p>
+
+    <div class="rai-card">
+      <table class="data-flow-table">
+        <thead>
+          <tr><th>Technology</th><th>Purpose</th><th>Runs Where</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Azure AI Face API</strong></td>
+            <td>Face detection, glasses, accessories, head pose, image quality</td>
+            <td>Azure Cloud</td>
+          </tr>
+          <tr>
+            <td><strong>Azure Blob Storage</strong></td>
+            <td>Temporary image hosting (deleted after processing)</td>
+            <td>Azure Cloud</td>
+          </tr>
+          <tr>
+            <td><strong>face-api.js</strong></td>
+            <td>Age estimation, expression detection, face landmarks</td>
+            <td>Your browser (client-side)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The client-side model (face-api.js) is based on TensorFlow.js and uses pre-trained neural networks for face detection, 68-point landmark detection, expression classification, and age/gender estimation. The models total approximately 1.2 MB and run entirely in your browser.</p>
+  </section>
+
+  <!-- Testing & Known Limitations -->
+  <section class="rai-section">
+    <h2>🧪 Testing &amp; Known Limitations</h2>
+    <p>During development, we tested with photos representing:</p>
+    <ul>
+      <li>A range of ages (children, teenagers, adults, elderly)</li>
+      <li>Various lighting conditions (well-lit, dim, backlighting)</li>
+      <li>Different accessories (glasses, hats, masks, sunglasses)</li>
+      <li>Multiple faces in a single photo</li>
+      <li>Photos with no faces (landscapes, objects)</li>
+    </ul>
+
+    <div class="rai-highlight warning">
+      <p><strong>Observed limitations:</strong></p>
+      <ul>
+        <li>Age estimation tends to be less accurate for very young children and elderly faces</li>
+        <li>Expression detection struggles with subtle or mixed expressions</li>
+        <li>Sunglasses and masks significantly reduce detection confidence</li>
+        <li>Low-light photos often produce less reliable results</li>
+        <li>Side-facing or heavily tilted faces may not be detected at all</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Accountability -->
+  <section class="rai-section">
+    <h2>📋 Accountability</h2>
+    <p>This is an educational project built for the <strong>AI-900: Azure AI Fundamentals</strong> certification track. It demonstrates responsible use of Azure AI services with a focus on:</p>
+    <ul>
+      <li>Using face <strong>detection</strong> (not identification) — no database matching</li>
+      <li>Obtaining <strong>explicit user consent</strong> before processing personal images</li>
+      <li>Ensuring <strong>no persistent data storage</strong></li>
+      <li>Providing <strong>transparent communication</strong> about AI limitations</li>
+      <li>Following <strong>Microsoft's Responsible AI guidelines</strong></li>
+    </ul>
+    <p>For questions or concerns about this application's AI practices, this project is maintained as part of the AI-900 educational program.</p>
+  </section>
+
+  <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--clr-border);">
+    <a href="index.html" class="btn btn-secondary">← Back to Photo Booth</a>
+  </div>
+</div>
+
+</body>
+</html>

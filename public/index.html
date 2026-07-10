@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Booth — AI Face Attribute &amp; Expression Analysis</title>
+  <meta name="description" content="Fun interactive photo booth powered by Azure AI Face API. Get light-hearted feedback about your facial attributes, expressions, and accessories — with full privacy.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- Animated background mesh -->
+<div class="bg-gradient" aria-hidden="true"></div>
+
+<!-- Model loading progress bar -->
+<div class="model-loading-bar" id="model-loading-bar" aria-hidden="true"><div class="fill" id="model-loading-fill"></div></div>
+
+<!-- ==================== CONSENT MODAL ==================== -->
+<div id="consent-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+  <div class="modal-content">
+    <h2 id="consent-title">Before we begin</h2>
+    <p style="color: var(--clr-text-secondary); font-size: 0.88rem; line-height: 1.7;">
+      This app uses <strong>Azure AI Face API</strong> and an in-browser AI model to analyze facial attributes in your photo. Here's what happens:
+    </p>
+
+    <h4 style="margin-top: 1.2rem; color: var(--clr-success); font-size: 0.85rem; font-weight: 600;">What we will do</h4>
+    <ul class="consent-list">
+      <li><span class="icon consent-will">✓</span> Detect faces and estimate approximate age range</li>
+      <li><span class="icon consent-will">✓</span> Detect facial expressions (e.g., smiling, neutral)</li>
+      <li><span class="icon consent-will">✓</span> Identify accessories (glasses, headwear)</li>
+      <li><span class="icon consent-will">✓</span> Assess photo quality (lighting, blur, exposure)</li>
+      <li><span class="icon consent-will">✓</span> Delete your photo immediately after processing</li>
+    </ul>
+
+    <h4 style="margin-top: 1rem; color: var(--clr-error); font-size: 0.85rem; font-weight: 600;">What we will not do</h4>
+    <ul class="consent-list">
+      <li><span class="icon consent-wont">✗</span> Store your image persistently — ever</li>
+      <li><span class="icon consent-wont">✗</span> Identify who you are or match against any database</li>
+      <li><span class="icon consent-wont">✗</span> Share your data with third parties</li>
+      <li><span class="icon consent-wont">✗</span> Use your photo for training AI models</li>
+    </ul>
+
+    <div class="modal-actions">
+      <button id="consent-decline-btn" class="btn btn-secondary">No Thanks</button>
+      <button id="consent-accept-btn" class="btn btn-primary">I understand, continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div class="app-container" id="app-container">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">◉</span>
+      <span class="logo-text">PhotoBooth</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.75rem;">
+      <div class="azure-status" id="azure-status">
+        <span class="status-dot" id="azure-status-indicator"></span>
+        <span id="azure-status-text">Checking…</span>
+      </div>
+      <div class="privacy-badge" id="privacy-badge">
+        <span>●</span>
+        <span>Private</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero-section" class="hero">
+    <h1>See what AI sees<br>in your photo</h1>
+    <p class="tagline">Upload a photo and get playful feedback about your facial attributes. Powered by Azure AI — no identification, no storage.</p>
+    <button id="get-started-btn" class="btn btn-primary cta-btn">
+      Get started →
+    </button>
+  </section>
+
+  <!-- Upload Section -->
+  <section id="upload-section" class="upload-section hidden fade-in">
+    <p class="section-title">Upload a photo</p>
+    <div class="upload-options">
+      <!-- File Drop Zone -->
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Upload a photo by clicking or dragging">
+        <span class="drop-icon">↑</span>
+        <p class="drop-text">Drag &amp; drop your photo here</p>
+        <p class="drop-subtext">or <span id="browse-trigger">browse your files</span></p>
+        <p class="drop-subtext" style="margin-top:0.5rem; font-size:0.75rem;">Supports JPEG, PNG, GIF, BMP — up to 6 MB</p>
+        <input type="file" id="file-input" class="file-input-hidden" accept="image/jpeg,image/png,image/gif,image/bmp">
+      </div>
+
+      <div class="upload-divider"><span>OR</span></div>
+
+      <!-- Webcam Start Button -->
+      <div class="webcam-trigger-area text-center">
+        <button id="start-webcam-btn" class="btn btn-primary" style="width:100%; justify-content:center; padding:18px;">
+          📸 Take a Live Photo
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Webcam Interface (Hidden by default) -->
+    <div id="webcam-interface" class="webcam-interface hidden">
+      <div class="video-wrapper">
+        <video id="webcam-video" autoplay playsinline></video>
+      </div>
+      <div class="webcam-actions">
+        <button id="cancel-webcam-btn" class="btn btn-secondary">Cancel</button>
+        <button id="capture-webcam-btn" class="btn btn-primary">Capture</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview Section -->
+  <section id="preview-section" class="preview-section hidden fade-in">
+    <div class="preview-wrapper" id="preview-wrapper">
+      <img id="preview-image" alt="Uploaded photo preview" src="">
+      <canvas id="preview-canvas"></canvas>
+    </div>
+    <div class="preview-actions">
+      <button id="new-photo-btn" class="btn btn-secondary">Change photo</button>
+      <button id="analyze-btn" class="btn btn-primary">Analyze photo →</button>
+    </div>
+  </section>
+
+  <!-- Loading Section -->
+  <section id="loading-section" class="loading-section hidden fade-in">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loading-text">Warming up the AI models…</p>
+    <div class="loading-progress"><div class="bar" id="loading-bar"></div></div>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results-section" class="results-section hidden fade-in">
+    <div class="results-header">
+      <h2>Your Results</h2>
+      <p class="results-summary" id="results-summary"></p>
+      <div class="face-count-badge hidden" id="face-count-badge"></div>
+    </div>
+    <div id="results-container" class="results-container"></div>
+    <div class="text-center mt-lg">
+      <button id="try-again-btn" class="btn btn-accent">Try another photo</button>
+    </div>
+  </section>
+
+  <!-- Error Section -->
+  <section id="error-section" class="error-section hidden fade-in">
+    <div class="glass-card error-card message-card">
+      <span class="message-icon">😕</span>
+      <p class="message-title">Something went wrong</p>
+      <p class="message-text" id="error-message">An unexpected error occurred.</p>
+      <button id="error-retry-btn" class="btn btn-secondary">Try Again</button>
+    </div>
+  </section>
+
+  <!-- Responsible AI Summary -->
+  <section class="responsible-ai-summary" id="responsible-ai-section">
+    <h3>Responsible AI</h3>
+    <p>
+      This app uses <strong>face detection and attribute analysis only</strong> — it never identifies who you are.
+      Expressions like "happy" or "surprised" are based on <em>detected facial muscle patterns</em>.
+      <strong>These are detected facial muscle patterns, not actual emotions. Results may be culturally biased or inaccurate.</strong>
+      We frame results as "detected expression" rather than claiming to know your emotional state.
+    </p>
+    <p>
+      Your image is processed temporarily and <strong>deleted immediately</strong> after analysis.
+      Nothing is stored, matched, or shared. Client-side analysis via face-api.js never leaves your browser.
+    </p>
+    <p><a href="responsible-ai.html" target="_blank">Read our full Responsible AI statement →</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>Photo Booth AI · Powered by <a href="https://azure.microsoft.com/en-us/products/ai-services/ai-vision" target="_blank" rel="noopener">Azure AI Face</a> &amp; <a href="https://github.com/justadudewhohacks/face-api.js" target="_blank" rel="noopener">face-api.js</a></p>
+    <p style="margin-top:0.3rem;"><a href="responsible-ai.html" target="_blank">Responsible AI</a></p>
+  </footer>
+
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<!-- Chart.js for Radar Charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- face-api.js loaded async so it never blocks the app -->
+<script>
+  window._faceApiReady = new Promise(function(resolve) {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js';
+    s.async = true;
+    s.onload  = function() { console.log('✅ face-api.js loaded'); resolve(true); };
+    s.onerror = function() { console.warn('⚠️ face-api.js CDN failed'); resolve(false); };
+    document.head.appendChild(s);
+  });
+</script>
+<script src="js/consent-manager.js"></script>
+<script src="js/face-analysis.js"></script>
+<script src="js/azure-analysis.js"></script>
+<script src="js/results-renderer.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
